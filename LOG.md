@@ -96,7 +96,20 @@ about 15s wall clock across three machines.
 
 | Run | Commit | Result | Notes |
 | --- | --- | --- | --- |
-| #1 | initial push | see the Actions tab | 3 shards x 2 xdist workers |
+| #1 | 1253be2 | red | `playwright install` failed: the runner is ubuntu-26.04, which Playwright 1.56 does not support |
+| #2 | pinned runner | see the Actions tab | `runs-on: ubuntu-24.04` |
+
+**Run #1 failure.** All three jobs failed at "Install Chromium":
+
+```
+BEWARE: your OS is not officially supported by Playwright; installing dependencies for ubuntu26.04-x64 as a fallback.
+Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.56.1!
+Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64
+```
+
+`ubuntu-latest` had moved to 26.04, which this Playwright release does not support. Pinned
+the workflow to `ubuntu-24.04`, which it does. Worth remembering: `ubuntu-latest` is a
+moving target, and a test suite can break because the runner changed, not the code.
 
 ### Things I would do differently
 
