@@ -97,7 +97,7 @@ about 15s wall clock across three machines.
 | Run | Commit | Result | Notes |
 | --- | --- | --- | --- |
 | #1 | 1253be2 | red | `playwright install` failed: the runner is ubuntu-26.04, which Playwright 1.56 does not support |
-| #2 | pinned runner | see the Actions tab | `runs-on: ubuntu-24.04` |
+| #2 | a668fd6 | green | `runs-on: ubuntu-24.04`, 3 shards x 2 xdist workers, all jobs passed |
 
 **Run #1 failure.** All three jobs failed at "Install Chromium":
 
